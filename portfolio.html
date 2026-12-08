@@ -86,6 +86,7 @@
     }
   </script>
 <style>
+    body { font-family: 'Noto Serif Georgian', serif; }
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
       vertical-align: middle;
@@ -95,71 +96,108 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+    .filter-btn.active {
+      background-color: #b3127b;
+      color: #fff7f8;
+      box-shadow: 0 4px 12px rgba(179, 18, 123, 0.3);
+      border-color: #b3127b;
+    }
+    .tag-chip {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background-color: #efdbff;
+      color: #673d94;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .tag-chip:hover {
+      background-color: #b3127b;
+      color: #fff7f8;
+    }
   </style>
 </head>
 <body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
 <header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/20">
-<nav class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
-<div class="text-2xl font-display font-bold tracking-tight text-primary">Yuexin Zhang</div>
+<nav class="flex justify-between items-center w-full px-4 md:px-6 py-3 md:py-4 max-w-7xl mx-auto">
+<a class="text-xl md:text-2xl font-display font-bold tracking-tight text-primary hover:opacity-80 transition-opacity" href="intro.html">Yuexin Zhang</a>
 <div class="hidden md:flex items-center gap-8">
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="intro.html">Home</a>
-<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Projects</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="portfolio.html" aria-current="page">Projects</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="activities.html">Involvements</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="hobby.html">Interests</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="resume.html">Resume</a>
 </div>
-<a href="contact.html">
-    <button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-medium hover:scale-95 transition-transform">
-            Contact
-        </button>
-</a>
-</nav>
-</header>
+<div class="flex items-center gap-2">
+<a class="inline-block bg-primary text-on-primary px-6 py-2 rounded-lg font-medium hover:scale-95 transition-transform" href="contact.html">Contact</a>
 <!-- Mobile Menu Toggle -->
-<button class="md:hidden text-primary">
-<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<button class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-primary hover:bg-surface-container" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()">
+<span class="material-symbols-outlined" id="menuIcon">menu</span>
 </button>
+</div>
 </nav>
+<!-- Mobile Menu -->
+<div class="hidden md:hidden border-t border-outline-variant/20 bg-surface/95 backdrop-blur-md" id="mobileMenu">
+<a class="block px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="intro.html">Home</a>
+<a class="block px-6 py-3 text-primary font-bold bg-surface-container" href="portfolio.html" aria-current="page">Projects</a>
+<a class="block px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="activities.html">Involvements</a>
+<a class="block px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="hobby.html">Interests</a>
+<a class="block px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="resume.html">Resume</a>
+</div>
 </header>
-<main class="pt-28 pb-20 px-6 max-w-7xl mx-auto">
+<main class="pt-10 md:pt-16 pb-20 px-4 md:px-6 max-w-7xl mx-auto">
 <!-- Hero / Title Section -->
-<section class="mb-16">
-<h1 class="text-5xl md:text-7xl font-display font-extrabold text-on-surface tracking-tight leading-tight mb-4">
+<section class="mb-10 md:mb-16">
+<h1 class="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold text-on-surface tracking-tight leading-tight mb-4">
         Technical <span class="text-primary">Archive</span>
 </h1>
-<p class="text-lg text-on-surface-variant max-w-2xl">
-        A curated selection of systems engineering projects focusing on low-level performance, robust architectures, and hardware-software co-design.
+<p class="text-base md:text-lg text-on-surface-variant max-w-2xl">
+        A curated selection of projects spanning embedded systems, computer architecture, and full-stack development, from RTL and firmware to the applications built on top.
       </p>
 </section>
-<!-- Star Project (Featured WIP) -->
+<!-- Category Filter Section -->
+<div class="mb-8 md:mb-12 -mx-4 px-4 md:mx-0 md:px-0 flex md:flex-wrap gap-2 md:gap-4 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
+<button class="filter-btn active shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="all" onclick="filterProjects('all')">All</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="arch" onclick="filterProjects('arch')">Computer Architecture</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="embedded" onclick="filterProjects('embedded')">Embedded Systems</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="hw" onclick="filterProjects('hw')">Hardware Design</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="fullstack" onclick="filterProjects('fullstack')">Full-Stack</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="cloud" onclick="filterProjects('cloud')">Backend &amp; Cloud</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="eda" onclick="filterProjects('eda')">EDA &amp; Test</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="net" onclick="filterProjects('net')">Networking</button>
+<button class="filter-btn shrink-0 whitespace-nowrap text-sm md:text-base px-4 md:px-6 py-1.5 md:py-2 rounded-full border-2 border-primary/20 font-bold text-primary hover:bg-primary/5 transition-all" data-tag="ml" onclick="filterProjects('ml')">Machine Learning</button>
+</div>
+<!-- Star Project (changes with the selected tag) -->
 <section class="mb-12">
 <div class="relative group overflow-hidden rounded-xl bg-surface-container-high shadow-lg border border-outline-variant/30 transition-all duration-500 hover:shadow-2xl">
 <div class="grid lg:grid-cols-2">
 <!-- Image Container -->
-<div class="relative h-64 lg:h-auto overflow-hidden">
-<img alt="High-performance computing visualization" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro photograph of a high-performance computer processor and circuit board traces, illuminated with glowing magenta and lavender neon lights. The aesthetic is high-tech and sophisticated, emphasizing systems engineering and low-level architecture. Soft ambient shadows and crystalline textures create a futuristic, expressive atmosphere in a light-mode setting." src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80"/>
+<div class="relative h-48 sm:h-64 lg:h-auto overflow-hidden">
+<img id="starImage" alt="High-performance computing visualization" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro photograph of a high-performance computer processor and circuit board traces, illuminated with glowing magenta and lavender neon lights. The aesthetic is high-tech and sophisticated, emphasizing systems engineering and low-level architecture. Soft ambient shadows and crystalline textures create a futuristic, expressive atmosphere in a light-mode setting." src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80"/>
 <div class="absolute inset-0 bg-gradient-to-r from-surface-container-high/60 to-transparent"></div>
-<div class="absolute top-6 left-6">
+<div class="absolute top-4 left-4 md:top-6 md:left-6">
 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary text-on-secondary text-sm font-bold shadow-md">
-<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">sync</span>
-                Current Focus
+<span class="material-symbols-outlined text-sm" id="starBadgeIcon" style="font-variation-settings: 'FILL' 1;">sync</span>
+<span id="starBadgeText">Current Focus</span>
               </span>
 </div>
 </div>
 <!-- Content Container -->
-<div class="p-8 md:p-12 flex flex-col justify-center">
-<div class="flex items-center gap-2 text-primary font-bold mb-4">
-<span class="material-symbols-outlined" data-icon="memory">memory</span>
-<span>GO &amp; CLOUD INFRASTRUCTURE</span>
+<div class="p-6 md:p-12 flex flex-col justify-center">
+<div class="flex items-center gap-2 text-primary font-bold mb-4 text-sm md:text-base">
+<span class="material-symbols-outlined" id="starIcon">cloud</span>
+<span id="starCategory">GO &amp; CLOUD INFRASTRUCTURE</span>
 </div>
-<h2 class="text-3xl md:text-4xl font-display font-bold text-on-surface mb-6">
+<h2 class="text-2xl md:text-4xl font-display font-bold text-on-surface mb-4 md:mb-6" id="starTitle">
               CloudMesh — Distributed Backend Infrastructure
             </h2>
-<p class="text-on-surface-variant mb-8 leading-relaxed">
+<p class="text-sm md:text-base text-on-surface-variant mb-6 md:mb-8 leading-relaxed" id="starDescription">
               Building a distributed backend infrastructure platform using Go, AWS, Docker, and Redis to study production-style system behavior under asynchronous workloads, traffic spikes, node failures, and scaling conditions. Focused on load balancing, queue-based processing, benchmarking, and cloud deployment.
             </p>
 <!-- Metrics Grid -->
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mb-8 p-6 bg-surface-container rounded-lg border border-outline-variant/20">
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8 p-4 md:p-6 bg-surface-container rounded-lg border border-outline-variant/20" id="starMetrics">
 <div>
 <div class="text-xs font-bold uppercase tracking-widest text-on-surface-variant/70 mb-1">Distributed Routing</div>
 <div class="text-xl font-bold text-secondary-dim">3 API Nodes</div>
@@ -173,15 +211,16 @@
 <div class="text-xl font-bold text-secondary-dim">1300 RPS</div>
 </div>
 </div>
-<div class="flex flex-wrap gap-4">
-<button class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded-lg font-bold transition-all hover:bg-primary-dim">
+<div class="flex flex-wrap gap-2 mb-8" id="starTags"></div>
+<div class="flex flex-wrap gap-3 md:gap-4">
+<button class="flex items-center gap-2 px-5 md:px-6 py-3 bg-primary text-on-primary rounded-lg font-bold transition-all hover:bg-primary-dim" id="starSpecs" onclick="openModal(currentStar)">
 <span class="material-symbols-outlined" data-icon="terminal">terminal</span>
-                Internal Docs
+                View Specifications
               </button>
-<button class="flex items-center gap-2 px-6 py-3 border-2 border-secondary text-secondary rounded-lg font-bold transition-all hover:bg-secondary/10">
+<a class="hidden flex items-center gap-2 px-5 md:px-6 py-3 border-2 border-secondary text-secondary rounded-lg font-bold transition-all hover:bg-secondary/10" id="starRepo" href="#" target="_blank" rel="noopener">
 <span class="material-symbols-outlined" data-icon="code">code</span>
                 View Repository
-              </button>
+              </a>
 </div>
 </div>
 </div>
@@ -189,17 +228,88 @@
 </section>
 <!-- Project List Grid -->
 <section>
-<h2 class="text-xs font-bold uppercase tracking-[0.3em] text-on-surface-variant mb-12 flex items-center gap-2">
-<span class="w-8 h-px bg-outline-variant"></span> Engineering Gallery
+<h2 class="text-xs font-bold uppercase tracking-[0.2em] md:tracking-[0.3em] text-on-surface-variant mb-8 md:mb-12 flex items-center gap-2">
+<span class="w-8 h-px bg-outline-variant"></span> <span id="galleryHeading">Engineering Gallery</span>
     </h2>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<p class="hidden text-on-surface-variant italic" id="galleryEmpty">No other projects in this category yet.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8" id="projectGrid">
+<!-- Project 0: shown in the grid only when it is not the star -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('riscv')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="cloud">cloud</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Cloud Infrastructure</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">CloudMesh — Distributed Backend Infrastructure</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          A containerized Go, Redis, and Docker backend scaled across 3 API nodes behind NGINX and deployed on AWS with an Application Load Balancer.
+        </p>
+<div class="flex items-center gap-2 text-secondary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
 <!-- Project 1 -->
-<div class="group cursor-pointer glass-card p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('harden')">
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('socsim')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="memory">memory</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Computer Architecture</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">SoCSim — CPU–GPU System Simulator</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          A deterministic, cycle-counting C++17 simulator for a small chip with an RV32IM CPU, a SIMT GPU, shared caches, and DRAM, with a parallel configuration sweep runner.
+        </p>
+<div class="flex items-center gap-2 text-secondary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('rv32i')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="developer_board">developer_board</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Digital Design &amp; VLSI</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">RV32I CPU — Design, Verification &amp; Physical Implementation</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          A multicycle RISC-V CPU in SystemVerilog, taken from RTL through constrained-random verification to a routed, LVS-clean Sky130 layout.
+        </p>
+<div class="flex items-center gap-2 text-primary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('comparch')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="account_tree">account_tree</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Computer Architecture</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">Computer Architecture Simulators</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          Four trace-driven C++ simulators covering instruction mix and CPI, pipelines with branch prediction, out-of-order execution with a reorder buffer, and a multi-core cache and DRAM memory system.
+        </p>
+<div class="flex items-center gap-2 text-secondary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('profiler')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="monitoring">developer_board</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Embedded Systems</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">AXI-Controlled Symmetric FIR Filter on Zynq-7000 FPGA</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          Designed and implemented an 8-tap pipelined FIR filter on the Zynq-7000 FPGA using DSP48E1 systolic architecture with AXI4-Lite hardware/software integration.
+        </p>
+<div class="flex items-center gap-2 text-primary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 5 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('harden')">
 <div class="flex justify-between items-start mb-6">
 <span class="material-symbols-outlined text-tertiary text-3xl" data-icon="settings_suggest">security</span>
 <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Embedded Cybersecurity</span>
 </div>
-<h3 class="text-2xl font-display font-bold mb-4">HARDEN — Hardware-Assisted Real-time Detection & Enforcement Network</h3>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">HARDEN — Hardware-Assisted Real-time Detection & Enforcement Network</h3>
 <p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
           A hardware-assisted cybersecurity platform optimized for real-time intrusion detection and embedded edge-device monitoring.
         </p>
@@ -207,13 +317,27 @@
           View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
 </div>
 </div>
-<!-- Project 2 -->
-<div class="group cursor-pointer glass-card p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('consensus')">
+<!-- Project 6 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('embeddedlinux')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="terminal">terminal</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Embedded Linux</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">Embedded Linux System on ZYBO Z7-10</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          Embedded C/C++ software on ARM Linux with PetaLinux, integrating the Zynq processing system with FPGA programmable logic and debugging board bring-up over UART.
+        </p>
+<div class="flex items-center gap-2 text-tertiary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 7 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('consensus')">
 <div class="flex justify-between items-start mb-6">
 <span class="material-symbols-outlined text-primary text-3xl" data-icon="hub">point_of_sale</span>
 <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Backend Systems</span>
 </div>
-<h3 class="text-2xl font-display font-bold mb-4">Panda Express POS System</h3>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">Panda Express POS System</h3>
 <p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
           A multi-view restaurant POS system optimized for real-time order processing and backend workflow integration.
         </p>
@@ -221,13 +345,41 @@
           View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
 </div>
 </div>
-<!-- Project 3 -->
-<div class="group cursor-pointer glass-card p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('infra1')">
+<!-- Project 8 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('kernel')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="calendar_month">calendar_month</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Full-Stack Web</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">Event &amp; Meeting Management Platform</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          A Ruby on Rails event platform with calendar management, conflict detection, RSVP and attendance tracking, and iCal export, built through Agile sprints.
+        </p>
+<div class="flex items-center gap-2 text-primary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 9 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('chatbot')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="smart_toy">smart_toy</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Machine Learning</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">Resume Chatbot</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          An end-to-end AI resume chatbot: a 110M-parameter Transformer trained in PyTorch on OpenAI-generated Q&amp;A data, served from a Flask backend on AWS EC2.
+        </p>
+<div class="flex items-center gap-2 text-primary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 10 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('infra1')">
 <div class="flex justify-between items-start mb-6">
 <span class="material-symbols-outlined text-secondary text-3xl" data-icon="settings_suggest">settings_suggest</span>
 <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Backend Infrastructure</span>
 </div>
-<h3 class="text-2xl font-display font-bold mb-4">Load Balancer</h3>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">Load Balancer</h3>
 <p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
           Designed and implemented a discrete-event load balancer simulation in C++ featuring dynamic server scaling, randomized traffic generation, request scheduling, and IP-based firewall filtering.
         </p>
@@ -235,15 +387,57 @@
           View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
 </div>
 </div>
-<!-- Project 4 -->
-<div class="group cursor-pointer glass-card p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('profiler')">
+<!-- Project 11 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('logicpilot')">
 <div class="flex justify-between items-start mb-6">
-<span class="material-symbols-outlined text-primary text-3xl" data-icon="monitoring">developer_board</span>
-<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Embedded Systems</span>
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">EDA Automation</span>
 </div>
-<h3 class="text-2xl font-display font-bold mb-4">AXI-Controlled Symmetric FIR Filter on Zynq-7000 FPGA</h3>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">LogicPilot — AI-Guided Logic Synthesis Search</h3>
 <p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
-          Designed and implemented an 8-tap pipelined FIR filter on the Zynq-7000 FPGA using DSP48E1 systolic architecture with AXI4-Lite hardware/software integration.
+          Automates a bounded logic-synthesis experiment: an AI harness proposes new ABC recipes, and every result is proven equivalent to the RTL before it can reach the cells-vs-delay Pareto front.
+        </p>
+<div class="flex items-center gap-2 text-tertiary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 12 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('dst')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="fact_check">fact_check</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Digital System Testing</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">DST Simulators — Fault Simulation &amp; ATPG Toolkit</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          A C++17 toolkit for gate-level circuits: logic simulation, deductive stuck-at fault simulation, random-pattern coverage, and PODEM test pattern generation.
+        </p>
+<div class="flex items-center gap-2 text-primary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 13 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-secondary shadow-sm hover:shadow-lg" onclick="openModal('wireless')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="wifi">wifi</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Wireless Networking</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">Wireless Network Simulations (ns-3)</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          ns-3 experiments on UDP echo latency, TCP throughput over 802.11n, transmission range, TCP window dynamics, and beacon timing, inspected with Wireshark and tshark.
+        </p>
+<div class="flex items-center gap-2 text-secondary font-bold text-sm mt-auto">
+          View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Project 14 -->
+<div class="group cursor-pointer glass-card p-6 md:p-8 rounded-xl hover:bg-surface-container-highest transition-all duration-300 border-l-4 border-primary shadow-sm hover:shadow-lg" onclick="openModal('plc')">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="thermostat">thermostat</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant/60">Industrial Automation</span>
+</div>
+<h3 class="text-xl md:text-2xl font-display font-bold mb-3 md:mb-4">OpenPLC Temperature Control</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-3">
+          A PLC fan controller with hysteresis written in Structured Text on OpenPLC, validated end to end by a Python sensor simulator over Modbus TCP.
         </p>
 <div class="flex items-center gap-2 text-primary font-bold text-sm mt-auto">
           View Specifications <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
@@ -252,33 +446,33 @@
 </div>
 </section>
 <!-- Stats Section -->
-<section class="mt-24 py-16 border-y border-outline-variant/20 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<section class="mt-16 md:mt-24 py-10 md:py-16 border-y border-outline-variant/20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
 <div>
-<div class="text-4xl font-display font-extrabold text-primary mb-2">Linux</div>
-<div class="text-sm text-on-surface-variant font-bold uppercase tracking-widest">Systems Development</div>
+<div class="text-2xl md:text-4xl font-display font-extrabold text-primary mb-2">ARM + FPGA</div>
+<div class="text-xs md:text-sm text-on-surface-variant font-bold uppercase tracking-wider md:tracking-widest">Embedded Systems</div>
 </div>
 <div>
-<div class="text-4xl font-display font-extrabold text-secondary mb-2">ARM + FPGA</div>
-<div class="text-sm text-on-surface-variant font-bold uppercase tracking-widest">Hardware Integration</div>
+<div class="text-2xl md:text-4xl font-display font-extrabold text-secondary mb-2">RISC-V + GPU</div>
+<div class="text-xs md:text-sm text-on-surface-variant font-bold uppercase tracking-wider md:tracking-widest">Computer Architecture</div>
 </div>
 <div>
-<div class="text-4xl font-display font-extrabold text-tertiary mb-2">REST APIs</div>
-<div class="text-sm text-on-surface-variant font-bold uppercase tracking-widest">Backend Infrastructure</div>
+<div class="text-2xl md:text-4xl font-display font-extrabold text-tertiary mb-2">Full-Stack</div>
+<div class="text-xs md:text-sm text-on-surface-variant font-bold uppercase tracking-wider md:tracking-widest">Web Applications</div>
 </div>
 <div>
-<div class="text-4xl font-display font-extrabold text-primary mb-2">Cloud</div>
-<div class="text-sm text-on-surface-variant font-bold uppercase tracking-widest">Distributed Systems</div>
+<div class="text-2xl md:text-4xl font-display font-extrabold text-primary mb-2">Cloud</div>
+<div class="text-xs md:text-sm text-on-surface-variant font-bold uppercase tracking-wider md:tracking-widest">Distributed Systems</div>
 </div>
 </section>
 </main>
 <!-- Footer -->
 <footer class="bg-surface-container">
-<div class="flex flex-col md:flex-row justify-between items-center gap-4 px-6 py-12 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4 px-6 py-10 md:py-12 max-w-7xl mx-auto text-center md:text-left">
 <div>
-<div class="font-headline font-bold text-on-surface mb-2">Yuexin Zhang</div>
-<p class="font-body text-sm text-on-surface-variant">Computer Engineering · Distributed Systems · Intelligent Infrastructure</p>
+<a class="block font-headline font-bold text-on-surface mb-2 hover:text-primary transition-colors" href="intro.html">Yuexin Zhang</a>
+<p class="font-body text-sm text-on-surface-variant">Embedded Systems · Computer Architecture · Full-Stack</p>
 </div>
-<div class="flex flex-wrap justify-center gap-8">
+<div class="flex flex-wrap justify-center gap-5 md:gap-8">
 <a class="text-on-surface-variant hover:text-tertiary transition-colors underline font-body text-sm" href="https://www.linkedin.com/in/yuexin-zhang?utm_source=share_via&utm_content=profile&utm_medium=member_ios">LinkedIn</a>
 <a class="text-on-surface-variant hover:text-tertiary transition-colors underline font-body text-sm" href="https://github.com/yuexin-z11">GitHub</a>
 <a class="text-on-surface-variant hover:text-tertiary transition-colors underline font-body text-sm" href="mailto:yuexin.z.jobs@gmail.com">Email</a>
@@ -286,31 +480,45 @@
 </div>
 </div>
 </footer>
+<!-- Coming Soon Popup -->
+<div class="fixed inset-0 z-[60] hidden" id="comingSoon" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
+<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm" onclick="closeComingSoon()"></div>
+<div class="relative w-full h-full flex items-center justify-center p-4">
+<div class="bg-surface w-full max-w-sm rounded-2xl shadow-2xl p-8 text-center border border-outline-variant/30">
+<div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">hourglass_top</span>
+</div>
+<h3 class="text-2xl font-display font-bold text-on-surface mb-3" id="comingSoonTitle">Coming Soon</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6" id="comingSoonText">This repository is being prepared and will be published soon.</p>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-medium hover:scale-95 transition-transform" onclick="closeComingSoon()">Got it</button>
+</div>
+</div>
+</div>
 <!-- Project Detail Modal -->
 <div class="fixed inset-0 z-50 hidden" id="projectModal">
 <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
-<div class="relative w-full h-full flex items-center justify-center p-4 md:p-8">
-<div class="bg-surface w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl flex flex-col">
+<div class="relative w-full h-full flex items-center justify-center p-2 sm:p-4 md:p-8">
+<div class="bg-surface w-full max-w-4xl max-h-[95vh] md:max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl flex flex-col">
 <!-- Modal Header -->
-<div class="sticky top-0 bg-surface/90 backdrop-blur px-8 py-6 border-b border-outline-variant/30 flex justify-between items-center z-10">
-<h2 class="text-3xl font-display font-bold text-on-surface" id="modalTitle">Project Details</h2>
-<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors" onclick="closeModal()">
+<div class="sticky top-0 bg-surface/90 backdrop-blur px-5 md:px-8 py-4 md:py-6 border-b border-outline-variant/30 flex justify-between items-center gap-4 z-10">
+<h2 class="text-xl md:text-3xl font-display font-bold text-on-surface" id="modalTitle">Project Details</h2>
+<button class="shrink-0 w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors" onclick="closeModal()">
 <span class="material-symbols-outlined">close</span>
 </button>
 </div>
 <!-- Modal Content -->
-<div class="p-8 md:p-12">
-<div class="grid md:grid-cols-3 gap-12">
+<div class="p-5 md:p-12">
+<div class="grid md:grid-cols-3 gap-8 md:gap-12">
 <!-- Main Info -->
 <div class="md:col-span-2">
 <h4 class="text-xs font-bold uppercase tracking-widest text-primary mb-4">Abstract</h4>
-<p class="text-lg text-on-surface-variant leading-relaxed mb-8" id="modalDescription">Detailed project description goes here...</p>
+<p class="text-base md:text-lg text-on-surface-variant leading-relaxed mb-8" id="modalDescription">Detailed project description goes here...</p>
 <h4 class="text-xs font-bold uppercase tracking-widest text-primary mb-4">Technical Specifications</h4>
 <div class="space-y-4 mb-8" id="modalSpecs">
 <!-- Specs injected by JS -->
 </div>
 <p id="modalNote" class="text-xs text-on-surface-variant/60 italic mb-8"></p>
-<div class="flex flex-wrap gap-6 mt-12 pt-8 border-t border-outline-variant/30">
+<div class="flex flex-wrap gap-6 mt-8 md:mt-12 pt-6 md:pt-8 border-t border-outline-variant/30">
 <a class="flex items-center gap-2 font-bold text-primary hover:underline underline-offset-4" href="#" id="modalGithub">
 <span class="material-symbols-outlined text-xl">code</span> GitHub Repository
               </a>
@@ -335,19 +543,20 @@
     const projectData = {
       riscv: {
         title: "CloudMesh — Distributed Backend Infrastructure",
-        description: "A scalable cloud and distributed systems platform focused on resource orchestration, virtualization, and high-performance computing workflows across heterogeneous environments.",
+        description: "A containerized distributed backend platform built to study production-style system behavior under asynchronous workloads, traffic spikes, node failures, and scaling conditions, deployed on AWS behind layered load balancing.",
         specs: [
-            "Developed distributed computing workflows for cloud and cluster-based environments.",
-            "Integrated virtualization and resource orchestration across heterogeneous systems.",
-            "Implemented scalable backend services for task scheduling and system management.",
-            "Supported cloud infrastructure automation and performance monitoring."
+            "Built a Go (Golang) API with a Redis job queue and asynchronous worker, orchestrated with Docker Compose and internal service networking.",
+            "Horizontally scaled the API across 3 nodes behind an NGINX load balancer, using Redis for distributed job processing.",
+            "Deployed on AWS with an Application Load Balancer, /health health checks, and HTTP routing.",
+            "Validated end-to-end traffic across ALB → NGINX → API nodes, testing high availability and scalability."
         ],
         metrics: [
-            { label: "Architecture", value: "Distributed", sub: "Cloud computing platform" },
-            { label: "Scalability", value: "Multi-Node", sub: "Cluster orchestration" },
-            { label: "Environment", value: "Cloud + HPC", sub: "Hybrid infrastructure" }
+            { label: "Distributed Routing", value: "3 API Nodes", sub: "Behind NGINX load balancer" },
+            { label: "Async Queue Layer", value: "2 Worker Nodes", sub: "Redis job processing" },
+            { label: "Scaled Throughput", value: "1300 RPS", sub: "Across scaled API nodes" }
         ],
-        links: { github: "https://github.com/yuexin-z11/cloudmesh-platform.git"}
+        note: "The repository is currently private.",
+        links: { comingSoon: true }
       },
       harden: {
         title: "HARDEN — Hardware-Assisted Real-time Detection & Enforcement Network",
@@ -357,12 +566,15 @@
           "Implemented telemetry collection and real-time event analysis on ARM64 devices.",
           "Designed edge-device infrastructure using Raspberry Pi embedded systems.",
           "Optimized low-latency threat detection workflows for IoT environments.",
-          "Integrated embedded Linux systems with scalable cybersecurity architecture."
+          "Integrated embedded Linux systems with scalable cybersecurity architecture.",
+          "Trained and tuned a Random Forest classifier on 40+ multi-modal telemetry features (CPU and hardware performance counters, cache misses, thermal, and network inter-arrival timing).",
+          "Achieved >95% detection accuracy, a 0.98 F1-score, and a 1.2% false-positive rate across cache side-channel, thermal, and DoS attack classes.",
+          "Delivered real-time detection at <2 s from attack onset to alert with <5% on-device monitoring overhead, validated on a Raspberry Pi 5 testbed under live scripted-attack injection."
         ],
         metrics: [
-          { label: "Processing", value: "Multi-Modal", sub: "Telemetry analysis pipeline" },
-          { label: "Deployment", value: "Embedded Linux", sub: "ARM64 edge devices" },
-          { label: "Focus", value: "Cybersecurity", sub: "Threat detection & enforcement" }
+          { label: "Detection Accuracy", value: ">95%", sub: "0.98 F1-score, 1.2% false positives" },
+          { label: "Alert Latency", value: "< 2 s", sub: "Attack onset to alert" },
+          { label: "Monitoring Overhead", value: "< 5%", sub: "On-device, Raspberry Pi 5" }
         ],
         links: { github: "https://github.com/jackflc/csce-483-harden"}
       },
@@ -403,19 +615,20 @@
       },
       kernel: {
         title: "Event & Meeting Management Platform",
-        description: "Developed a full-stack event and meeting coordination platform using Ruby on Rails, featuring calendar scheduling, RSVP management, attendance tracking, and conflict detection within an Agile Scrum development environment.",
+        description: "Led development of a user-facing event and meeting management platform in Ruby on Rails, translating user requirements into technical designs and coordinating implementation through Agile Scrum sprints.",
         specs: [
-        "Developed using Ruby on Rails within an Agile Scrum workflow.",
-        "Implemented calendar scheduling with event creation, editing, and conflict detection.",
-        "Integrated RSVP management and attendance tracking functionality.",
-        "Coordinated sprint planning, GitHub version control, and user testing."
+        "Developed using Ruby on Rails within an Agile Scrum workflow, leading sprint planning and implementation.",
+        "Designed APIs and data workflows for calendar management with event creation, editing, and conflict detection.",
+        "Integrated RSVP management, attendance tracking, and iCal export functionality.",
+        "Designed REST APIs and contributed to Git-based code reviews and CI/CD workflows for tested, incremental releases.",
+        "Incorporated user-testing feedback to refine functionality."
         ],
         metrics: [
         { label: "Scheduling", value: "Real-Time", sub: "Conflict detection system" },
         { label: "Workflow", value: "Agile", sub: "Scrum sprint coordination" },
         { label: "Platform", value: "Ruby on Rails", sub: "Full-stack framework" }
         ],
-        links: { github: "#", docs: "#" }
+        links: {}
       },
       profiler: {
         title: "AXI-Controlled Symmetric FIR Filter on Zynq-7000 FPGA",
@@ -424,14 +637,170 @@
         "Designed a fully pipelined 8-tap symmetric FIR filter in Verilog using DSP48E1 multiply-accumulate slices on Zynq-7000 programmable logic.",
         "Implemented systolic FIR datapath architecture with four DSP48E1-based MAC elements and coefficient symmetry optimization.",
         "Built finite-state machine (FSM) control logic to coordinate FIR execution, input streaming, output capture, and DONE/RUN synchronization.",
-        "Verified pipelined FIR operation and output correctness using FPGA-based testing with known input sequences."
+        "Verified pipelined FIR operation and output correctness using FPGA-based testing with known input sequences.",
+        "Exploited coefficient symmetry to reduce the multiplier count from 8 to 4 DSP48E1 MAC slices while achieving timing closure at 125 MHz.",
+        "Sustained one sample per clock (125 MSa/s) at 8-cycle latency through an 8-stage shift register and systolic-array datapath.",
+        "Developed C firmware for ARM-side control through custom AXI4-Lite IP.",
+        "Performed pre-silicon RTL verification with Verilog testbenches and bit-exact test cases for impulse, step, and pulse responses before FPGA validation."
         ],
         metrics: [
-        { label: "Filter Architecture", value: "8-Tap FIR", sub: "Even-symmetric systolic pipeline" },
-        { label: "Hardware Platform", value: "Zynq-7000", sub: "ARM + FPGA SoC integration" },
-        { label: "Interface", value: "AXI4-Lite", sub: "Memory-mapped PS/PL communication" }
+        { label: "Clock", value: "125 MHz", sub: "Timing closure achieved" },
+        { label: "Throughput", value: "125 MSa/s", sub: "One sample per clock, 8-cycle latency" },
+        { label: "Multipliers", value: "8 → 4", sub: "DSP48E1 slices via coefficient symmetry" }
         ],
         links: {docs: "https://drive.google.com/drive/folders/1Kg_WvmslHMf-6zYeXSxXKYH6IL12FQxw?usp=sharing" }
+      },
+      socsim: {
+        title: "SoCSim — CPU–GPU System Simulator",
+        description: "A cycle-counting simulator for a small chip with an RV32IM CPU, a SIMT GPU, and shared memory. Built as a deterministic C++17 library with a command-line program and a parallel sweep runner, it measures how memory coalescing, warp divergence, and cache sizing change performance across hardware configurations.",
+        specs: [
+          "Implemented an RV32IM CPU that runs a host program and launches GPU kernels through a memory-mapped launch packet.",
+          "Modeled a SIMT GPU with warps, branch divergence, and memory coalescing over private L1 caches, a shared L2, and bandwidth-limited DRAM.",
+          "Showed coalescing effects: strided access touched 14.58 cache lines per warp memory instruction vs. 1.00 for coalesced access.",
+          "Showed divergence effects: aligned branches reached 100% divergence efficiency and about 40% fewer GPU cycles than divergent branches.",
+          "Built a lock-free parallel sweep runner whose results are identical across 1–16 worker threads; verified by 55 automated checks."
+        ],
+        metrics: [
+          { label: "Sweep Speedup", value: "7.02×", sub: "64 configurations on 16 workers" },
+          { label: "L2 Miss Reduction", value: "17,666 → 770", sub: "4 KB to 64 KB L2 on matmul" },
+          { label: "Determinism", value: "Bit-Identical", sub: "Results across all worker counts" }
+        ],
+        links: { github: "https://github.com/yuexin-z11/cpu_gpu_simulator" }
+      },
+      rv32i: {
+        title: "RV32I CPU — Design, Verification & Physical Implementation",
+        description: "A multicycle 32-bit CPU in SystemVerilog implementing a subset of the RISC-V RV32I instruction set with separate instruction and data SRAM interfaces, carried from RTL design through chip-level verification to a routed physical layout in Sky130.",
+        specs: [
+          "Designed the datapath and control for addi, add, sub, lw, sw, beq, sll, srl, and ebreak, with a dedicated ALU reused for address calculation.",
+          "Handled SRAM read latency with a multicycle approach and a pending-load flag instead of pipeline forwarding.",
+          "Built a SystemVerilog verification environment with a driver, independent monitor and scoreboard, constrained-random instructions, and protocol assertions.",
+          "Synthesized and routed the CPU with two SRAM macros in Sky130 under baseline, clock-gated, and clock-gated + HS-library profiles.",
+          "Fixed SRAM-related shorts and the LVS setup to reach an LVS-clean clock-gated + HS layout."
+        ],
+        metrics: [
+          { label: "Code Coverage", value: "99%", sub: "IMC DUT code average grade" },
+          { label: "Verification", value: "0 Errors", sub: "Constrained-random regression" },
+          { label: "Physical Design", value: "LVS Clean", sub: "Routed Sky130 layout" }
+        ],
+        links: { comingSoon: true }
+      },
+      logicpilot: {
+        title: "LogicPilot — AI-Guided Logic Synthesis Search",
+        description: "An automated, bounded logic-synthesis experiment on an 8-bit ALU. Three approved ABC recipes set the baseline; an AI harness then proposes new recipes within a frozen evaluation budget, and only results proven equivalent to the RTL are allowed onto the Pareto front of cell count vs. delay.",
+        specs: [
+          "Automated the full experiment from one command with Yosys and ABC, keeping a ledger of every run.",
+          "Proved every netlist equivalent to the RTL twice, using ABC cec and a Yosys SAT miter, before measuring cells, area, and delay.",
+          "Froze and hashed all inputs and the evaluation budget at the start of each experiment for reproducibility.",
+          "Checked every model-proposed recipe against an ABC command allowlist; the model suggests recipes but never runs tools.",
+          "In the first experiment, a model-proposed recipe beat the approved area recipe on both objectives (270 vs. 275 cells, 28.6 vs. 29.4 delay)."
+        ],
+        metrics: [
+          { label: "Design", value: "8-bit ALU", sub: "RTL synthesized to generic gates" },
+          { label: "Equivalence", value: "2× Proven", sub: "ABC cec + Yosys SAT miter" },
+          { label: "Pareto Front", value: "3 → 5 Points", sub: "After AI-proposed recipes" }
+        ],
+        links: { github: "https://github.com/yuexin-z11/logicpilot-cordis" }
+      },
+      dst: {
+        title: "DST Simulators — Fault Simulation & ATPG Toolkit",
+        description: "A dependency-free C++17 toolkit for digital system testing on gate-level combinational circuits. It reads a netlist and provides four command-line tools on one shared library, covering logic simulation, fault simulation, fault coverage, and automatic test pattern generation.",
+        specs: [
+          "Built logicsim to compute output vectors for given input vectors on a gate-level netlist.",
+          "Implemented deductive stuck-at fault simulation that lists every fault a set of test vectors detects.",
+          "Measured random-pattern fault coverage with seeded vectors, reporting how many vectors reach 75% and 90% coverage.",
+          "Implemented PODEM-based ATPG with five-valued logic; every generated test is verified by the fault simulator.",
+          "Cross-checked results against ISCAS benchmark circuits with unit tests and automated make check runs."
+        ],
+        metrics: [
+          { label: "Tools", value: "4 CLIs", sub: "Shared C++17 library" },
+          { label: "ATPG", value: "PODEM", sub: "Five-valued logic, verified tests" },
+          { label: "Dependencies", value: "Zero", sub: "No third-party libraries" }
+        ],
+        links: { github: "https://github.com/yuexin-z11/DST_Simulators" }
+      },
+      wireless: {
+        title: "Wireless Network Simulations (ns-3)",
+        description: "C++ network experiments in ns-3.47 studying UDP echo latency, TCP throughput over 802.11n WiFi, wireless transmission range, TCP receive and congestion window dynamics, and beacon timing, with packet-level inspection of generated PCAPs in Wireshark and tshark.",
+        specs: [
+          "Built a two-node wired UDP echo simulation with PCAP tracing.",
+          "Built a configurable 802.11n WiFi TCP simulation (distance, data rate, duration) using TCP NewReno.",
+          "Ran a 76-point distance sweep from 5 m to 380 m to find the range where throughput drops to zero.",
+          "Measured how receive buffer size, slow-start threshold, and packet loss shape TCP throughput and congestion window behavior.",
+          "Wrote Python tools to summarize beacon and IP/Ethernet captures as JSON and plot congestion-window traces."
+        ],
+        metrics: [
+          { label: "Throughput at 10 m", value: "31.98 Mbit/s", sub: "802.11n TCP baseline" },
+          { label: "Distance Sweep", value: "76 Runs", sub: "5–380 m in 5 m steps" },
+          { label: "Measurements", value: "78 Records", sub: "Logged with settings and provenance" }
+        ],
+        links: { github: "https://github.com/yuexin-z11/wireless_network_simulations" }
+      },
+      embeddedlinux: {
+        title: "Embedded Linux System on ZYBO Z7-10",
+        description: "Developed and debugged embedded software in C/C++ on ARM Linux using PetaLinux on the ZYBO Z7-10 board, integrating the Zynq processing system with FPGA programmable logic for hardware-software co-design.",
+        specs: [
+          "Built and configured an embedded Linux image for the Zynq ARM cores using PetaLinux.",
+          "Developed embedded software in C/C++ for the ARM processing system.",
+          "Integrated the processing system (PS) with FPGA programmable logic (PL) for hardware-software integration.",
+          "Brought up the system on hardware, verifying Linux boot and board-level communication over the UART serial interface.",
+          "Performed developer tests and system-level debugging on the physical board."
+        ],
+        metrics: [
+          { label: "Board", value: "ZYBO Z7-10", sub: "Zynq-7000 ARM + FPGA SoC" },
+          { label: "Operating System", value: "PetaLinux", sub: "Embedded Linux toolchain" },
+          { label: "Interface", value: "UART", sub: "Board-level serial communication" }
+        ],
+        links: {}
+      },
+      chatbot: {
+        title: "Resume Chatbot",
+        description: "Developed an end-to-end AI-powered resume chatbot, from generating training data to training a Transformer model and deploying it behind a web application.",
+        specs: [
+          "Generated question-and-answer training data with the OpenAI API.",
+          "Trained a 110M-parameter Transformer model in PyTorch.",
+          "Built a Flask backend to serve the chatbot.",
+          "Deployed the backend on AWS EC2 and integrated the chatbot into a user-facing web application."
+        ],
+        metrics: [
+          { label: "Model Size", value: "110M", sub: "Transformer parameters" },
+          { label: "Framework", value: "PyTorch", sub: "Model training" },
+          { label: "Deployment", value: "AWS EC2", sub: "Flask backend" }
+        ],
+        links: {}
+      },
+      comparch: {
+        title: "Computer Architecture Simulators",
+        description: "A set of trace-driven computer architecture simulators in C++, each exploring a core processor or memory-system concept, from instruction-level analysis through out-of-order execution to a shared multi-core memory hierarchy.",
+        specs: [
+          "Instruction trace analysis: measured dynamic instruction mix, cycles per instruction (CPI), and unique instruction addresses on benchmark traces.",
+          "Pipeline and branch prediction: modeled five-stage pipelines with data hazards, forwarding, superscalar width, and branch predictors.",
+          "Out-of-order pipeline: implemented register renaming, a reorder buffer, in-order and out-of-order scheduling, and in-order commit for one- and two-wide machines.",
+          "CMP memory system: built set-associative caches with LRU/random replacement, a multi-level hierarchy, DRAM row buffers and page policies, and shared-cache way partitioning.",
+          "Validated every simulator against supplied reference outputs, with all reference cases passing."
+        ],
+        metrics: [
+          { label: "Simulators", value: "4", sub: "Trace-driven, written in C++" },
+          { label: "Reference Cases", value: "34 / 34", sub: "Pipeline, OoO, and memory system" },
+          { label: "Scope", value: "Core → DRAM", sub: "Pipelines through memory hierarchy" }
+        ],
+        links: { github: "https://github.com/yuexin-z11/comp_arch_basics" }
+      },
+      plc: {
+        title: "OpenPLC Temperature Control",
+        description: "A temperature-control demonstration using OpenPLC Editor v4 and OpenPLC Runtime v3, where PLC logic drives a fan from simulated sensor readings sent by a Python Modbus TCP simulator.",
+        specs: [
+          "Wrote the fan-control logic in IEC 61131-3 Structured Text with hysteresis: ON at or above 40 °C, OFF at or below 35 °C, and holding state in between.",
+          "Mapped the temperature input to a holding register and the fan command to a coil over Modbus TCP.",
+          "Built a Python sensor simulator that writes temperatures to the PLC and reads back the fan command.",
+          "Validated eight test cases, including both hysteresis directions, with timestamped evidence saved to CSV.",
+          "Documented a reproducible setup of OpenPLC Runtime v3 on Ubuntu under WSL."
+        ],
+        metrics: [
+          { label: "Validation", value: "8 / 8", sub: "Test cases passed" },
+          { label: "Protocol", value: "Modbus TCP", sub: "Register + coil mapping" },
+          { label: "Control", value: "Hysteresis", sub: "35 °C off / 40 °C on" }
+        ],
+        links: { github: "https://github.com/yuexin-z11/PLC-Based-Sample-Project" }
       }
     };
 
@@ -443,8 +812,16 @@
       const githubButton = document.getElementById('modalGithub');
       const docsButton = document.getElementById('modalDocs');
 
+      githubButton.onclick = null;
+      githubButton.removeAttribute('target');
       if (data.links.github) {
         githubButton.href = data.links.github;
+        githubButton.target = '_blank';
+        githubButton.rel = 'noopener';
+        githubButton.classList.remove('hidden');
+      } else if (data.links.comingSoon) {
+        githubButton.href = '#';
+        githubButton.onclick = e => { e.preventDefault(); showComingSoon(data.title); };
         githubButton.classList.remove('hidden');
       } else {
         githubButton.classList.add('hidden');
@@ -489,13 +866,171 @@
       `).join('');
       document.getElementById('modalMetrics').innerHTML = metricsHtml;
 
-      document.getElementById('modalGithub').href = data.links.github;
-      document.getElementById('modalDocs').href = data.links.docs;
 
       const modal = document.getElementById('projectModal');
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
+
+    // tag ids -> button labels
+    const tagLabels = {
+      arch: "Computer Architecture",
+      embedded: "Embedded Systems",
+      hw: "Hardware Design",
+      fullstack: "Full-Stack",
+      cloud: "Backend & Cloud",
+      eda: "EDA & Test",
+      net: "Networking",
+      ml: "Machine Learning"
+    };
+
+    // tags for each project (a project can have several)
+    const projectTags = {
+      riscv: ["cloud", "net"],
+      socsim: ["arch"],
+      rv32i: ["hw", "arch"],
+      comparch: ["arch"],
+      profiler: ["embedded", "hw"],
+      harden: ["embedded", "ml"],
+      embeddedlinux: ["embedded"],
+      consensus: ["fullstack"],
+      kernel: ["fullstack"],
+      chatbot: ["ml", "fullstack"],
+      infra1: ["cloud", "net"],
+      logicpilot: ["eda", "hw", "ml"],
+      dst: ["eda"],
+      wireless: ["net"],
+      plc: ["embedded"]
+    };
+
+    // star project shown for each tag
+    const starByTag = {
+      all: "riscv",
+      arch: "socsim",
+      embedded: "profiler",
+      hw: "rv32i",
+      fullstack: "consensus",
+      cloud: "riscv",
+      eda: "logicpilot",
+      net: "wireless",
+      ml: "harden"
+    };
+
+    // star card look: badge, icon, category line, and photo
+    const img = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
+    const starLook = {
+      riscv: { badge: "Current Focus", badgeIcon: "sync", icon: "cloud", category: "GO & CLOUD INFRASTRUCTURE", image: img("1558494949-ef010cbdcc31"), alt: "Server room with network cabling" },
+      socsim: { icon: "memory", category: "COMPUTER ARCHITECTURE", image: img("1591799264318-7e6ef8ddb7ea"), alt: "Processor seated on a motherboard" },
+      profiler: { icon: "developer_board", category: "EMBEDDED SYSTEMS · FPGA", image: img("1563770660941-20978e870e26"), alt: "Hands working on an electronics board" },
+      rv32i: { icon: "developer_board", category: "DIGITAL DESIGN & VLSI", image: img("1550751827-4bd374c3f58b"), alt: "Glowing circuit board traces" },
+      consensus: { icon: "point_of_sale", category: "FULL-STACK WEB", image: img("1555066931-4365d14bab8c"), alt: "Code on a laptop screen" },
+      logicpilot: { icon: "auto_awesome", category: "EDA AUTOMATION", image: img("1518770660439-4636190af475"), alt: "Circuit board close-up" },
+      wireless: { icon: "wifi", category: "WIRELESS NETWORKING", image: img("1544197150-b99a580bb7a8"), alt: "Network patch panel with cables" },
+      harden: { icon: "security", category: "EMBEDDED CYBERSECURITY · ML", image: img("1526374965328-7f61d4dc18c5"), alt: "Streams of green code" }
+    };
+
+    let currentStar = "riscv";
+
+    // returns the project id a gallery card opens
+    function cardId(card) {
+      const m = (card.getAttribute("onclick") || "").match(/openModal\('(\w+)'\)/);
+      return m ? m[1] : null;
+    }
+
+    // builds clickable tag chips for project `id`
+    function tagChips(id) {
+      return (projectTags[id] || []).map(t =>
+        `<button class="tag-chip" onclick="event.stopPropagation(); filterProjects('${t}')">${tagLabels[t]}</button>`
+      ).join("");
+    }
+
+    // fills the star card with project `id`
+    function showStar(id) {
+      const data = projectData[id];
+      const look = starLook[id];
+      currentStar = id;
+      document.getElementById("starImage").src = look.image;
+      document.getElementById("starImage").alt = look.alt;
+      document.getElementById("starBadgeText").textContent = look.badge || "Star Project";
+      document.getElementById("starBadgeIcon").textContent = look.badgeIcon || "star";
+      document.getElementById("starIcon").textContent = look.icon;
+      document.getElementById("starCategory").textContent = look.category;
+      document.getElementById("starTitle").textContent = data.title;
+      document.getElementById("starDescription").textContent = data.description;
+      document.getElementById("starMetrics").innerHTML = data.metrics.map(m => `
+        <div>
+          <div class="text-[10px] md:text-xs font-bold uppercase tracking-widest text-on-surface-variant/70 mb-1">${m.label}</div>
+          <div class="text-lg md:text-xl font-bold text-secondary-dim">${m.value}</div>
+        </div>`).join("");
+      document.getElementById("starTags").innerHTML = tagChips(id);
+      const repo = document.getElementById("starRepo");
+      repo.onclick = null;
+      if (data.links && data.links.github) {
+        repo.href = data.links.github;
+        repo.classList.remove("hidden");
+      } else if (data.links && data.links.comingSoon) {
+        repo.href = "#";
+        repo.onclick = e => { e.preventDefault(); showComingSoon(data.title); };
+        repo.classList.remove("hidden");
+      } else {
+        repo.classList.add("hidden");
+      }
+    }
+
+    // shows the star for `tag` and the other projects that share the tag
+    function filterProjects(tag) {
+      document.querySelectorAll(".filter-btn").forEach(btn =>
+        btn.classList.toggle("active", btn.dataset.tag === tag));
+      const star = starByTag[tag];
+      showStar(star);
+      let shown = 0;
+      document.querySelectorAll("#projectGrid > div").forEach(card => {
+        const id = cardId(card);
+        const match = tag === "all" || (projectTags[id] || []).includes(tag);
+        const visible = match && id !== star;
+        card.classList.toggle("hidden", !visible);
+        if (visible) shown++;
+      });
+      document.getElementById("galleryHeading").textContent =
+        tag === "all" ? "Engineering Gallery" : `Related Projects · ${tagLabels[tag]}`;
+      document.getElementById("galleryEmpty").classList.toggle("hidden", shown > 0);
+    }
+
+    // adds tag chips to every gallery card, then shows the default view
+    document.querySelectorAll("#projectGrid > div").forEach(card => {
+      const chips = document.createElement("div");
+      chips.className = "flex flex-wrap gap-2 mb-6";
+      chips.innerHTML = tagChips(cardId(card));
+      card.insertBefore(chips, card.lastElementChild);
+    });
+    filterProjects("all");
+
+    // opens or closes the phone menu
+    function toggleMenu() {
+      const menu = document.getElementById("mobileMenu");
+      const open = menu.classList.toggle("hidden") === false;
+      document.getElementById("menuToggle").setAttribute("aria-expanded", open);
+      document.getElementById("menuIcon").textContent = open ? "close" : "menu";
+    }
+
+    // shows the coming-soon popup for project `title`
+    function showComingSoon(title) {
+      document.getElementById("comingSoonText").textContent =
+        `The repository for ${title} is being prepared and will be published soon.`;
+      document.getElementById("comingSoon").classList.remove("hidden");
+    }
+
+    function closeComingSoon() {
+      document.getElementById("comingSoon").classList.add("hidden");
+    }
+
+    // Escape closes the coming-soon popup first, then the project modal
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const popup = document.getElementById("comingSoon");
+      if (!popup.classList.contains("hidden")) closeComingSoon();
+      else if (!document.getElementById("projectModal").classList.contains("hidden")) closeModal();
+    });
 
     function closeModal() {
       const modal = document.getElementById('projectModal');

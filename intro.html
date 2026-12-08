@@ -104,7 +104,7 @@
 <body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
 <header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/20">
 <nav class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
-<div class="text-2xl font-display font-bold tracking-tight text-primary">Yuexin Zhang</div>
+<a class="text-2xl font-display font-bold tracking-tight text-primary hover:opacity-80 transition-opacity" href="intro.html">Yuexin Zhang</a>
 <div class="hidden md:flex items-center gap-8">
 <a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Home</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="portfolio.html">Projects</a>
@@ -129,7 +129,7 @@
                     Engineering the <span class="text-primary italic">infrastructure</span> behind intelligent computing.
                 </h1>
 <p class="text-xl text-on-surface-variant max-w-xl mb-10 leading-relaxed">
-                    Focused on distributed systems, ML-driven optimization, infrastructure engineering, and performance analysis for large-scale computing environments.
+                    Focused on embedded systems, computer architecture, and full-stack development, from RTL and firmware to the web applications built on top.
                 </p>
 <div class="flex flex-wrap gap-4">
 <a href="portfolio.html">
@@ -160,8 +160,8 @@
 <div class="h-1.5 w-24 bg-primary rounded-full mb-6"></div>
 <p class="text-on-surface-variant text-lg leading-relaxed">Designing intelligent computing systems that combine scalable infrastructure, data-driven analysis, and performance optimization.</p>
 </div>
-<a class="inline-flex items-center gap-2 text-primary font-bold group" href="#">
-                    View Full Portfolio 
+<a class="inline-flex items-center gap-2 text-primary font-bold group" href="portfolio.html">
+                    View Full Portfolio
                     <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="east">east</span>
 </a>
 </div>
@@ -189,7 +189,7 @@
 <span class="bg-surface-variant/50 px-3 py-1 rounded border border-outline/5 text-sm font-medium">Load Balancing</span>
 </div>
 </div>
-<a href="projects.html"
+<a href="portfolio.html"
    class="self-start inline-flex items-center gap-2 bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:scale-105 transition-all">
 
     Technical Deep Dive
@@ -224,6 +224,66 @@
 <div class="flex items-center justify-between mt-8 border-t border-outline-variant/20 pt-6">
 <span class="text-xs font-bold text-secondary uppercase tracking-wider">Python</span>
 <a class="text-primary font-bold inline-flex items-center gap-1 text-sm hover:underline" href="https://github.com/jackflc/csce-483-harden">
+                            GitHub Repo <span class="material-symbols-outlined text-[1rem]" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Supporting Project: SoCSim -->
+<div class="col-span-12 lg:col-span-4">
+<div class="group h-full bg-white rounded-[2.5rem] border border-outline/10 p-10 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-500">
+<div>
+<div class="w-12 h-12 bg-secondary-container rounded-2xl flex items-center justify-center text-on-secondary-container mb-8">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+</div>
+<h4 class="text-2xl font-display font-bold text-on-surface mb-4">SoCSim</h4>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                            Built a deterministic CPU–GPU system simulator in C++17 with an RV32IM CPU, a SIMT GPU, shared caches, and DRAM, plus a parallel sweep runner reaching 7.02× speedup on 16 workers.
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-8 border-t border-outline-variant/20 pt-6">
+<span class="text-xs font-bold text-secondary uppercase tracking-wider">C++17</span>
+<a class="text-primary font-bold inline-flex items-center gap-1 text-sm hover:underline" href="https://github.com/yuexin-z11/cpu_gpu_simulator">
+                            GitHub Repo <span class="material-symbols-outlined text-[1rem]" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Supporting Project: RV32I CPU -->
+<div class="col-span-12 lg:col-span-4">
+<div class="group h-full bg-white rounded-[2.5rem] border border-outline/10 p-10 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-500">
+<div>
+<div class="w-12 h-12 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary-container mb-8">
+<span class="material-symbols-outlined" data-icon="developer_board">developer_board</span>
+</div>
+<h4 class="text-2xl font-display font-bold text-on-surface mb-4">RV32I CPU</h4>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                            Took a multicycle RISC-V CPU from SystemVerilog RTL through constrained-random verification (99% code coverage) to an LVS-clean routed layout in Sky130.
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-8 border-t border-outline-variant/20 pt-6">
+<span class="text-xs font-bold text-secondary uppercase tracking-wider">SystemVerilog</span>
+<a class="text-primary font-bold inline-flex items-center gap-1 text-sm hover:underline" href="portfolio.html">
+                            Details <span class="material-symbols-outlined text-[1rem]" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Supporting Project: Panda Express POS -->
+<div class="col-span-12 lg:col-span-4">
+<div class="group h-full bg-white rounded-[2.5rem] border border-outline/10 p-10 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-500">
+<div>
+<div class="w-12 h-12 bg-tertiary-container rounded-2xl flex items-center justify-center text-on-tertiary-container mb-8">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+</div>
+<h4 class="text-2xl font-display font-bold text-on-surface mb-4">Panda Express POS</h4>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                            Built a full-stack restaurant POS in Next.js and PostgreSQL with cashier, kiosk, kitchen, and manager views, combo-order logic, and REST APIs for orders and inventory.
+                        </p>
+</div>
+<div class="flex items-center justify-between mt-8 border-t border-outline-variant/20 pt-6">
+<span class="text-xs font-bold text-secondary uppercase tracking-wider">Next.js</span>
+<a class="text-primary font-bold inline-flex items-center gap-1 text-sm hover:underline" href="https://github.com/yuexin-z11/POS_system">
                             GitHub Repo <span class="material-symbols-outlined text-[1rem]" data-icon="arrow_outward">arrow_outward</span>
 </a>
 </div>
@@ -281,6 +341,13 @@
         <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">AWS</span>
         <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">PostgreSQL</span>
         <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">Docker</span>
+        <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">Go</span>
+        <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">Verilog</span>
+        <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">SystemVerilog</span>
+        <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">RISC-V</span>
+        <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">FPGA</span>
+        <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">Next.js</span>
+        <span class="text-4xl font-display font-black text-outline/20 uppercase tracking-widest">JavaScript</span>
     </div>
 </section>
 <!-- CTA Section -->
@@ -289,7 +356,7 @@
 <h2 class="text-3xl md:text-5xl font-display font-bold text-on-surface mb-6">Let's connect!</h2>
 <p class="text-xl text-on-surface-variant mb-10">Open to engineering internships, research collaborations, and technical discussions.</p>
 <div class="flex flex-wrap justify-center gap-6">
-<a class="flex items-center gap-3 text-2xl font-bold text-primary hover:underline" href="mailto:contact@yuexin.engineering">
+<a class="flex items-center gap-3 text-2xl font-bold text-primary hover:underline" href="mailto:yuexin.z.jobs@gmail.com">
 <span class="material-symbols-outlined" data-icon="mail">mail</span>
                     yuexin.z.jobs@gmail.com
                 </a>
@@ -300,8 +367,8 @@
 <footer class="bg-surface-container">
 <div class="flex flex-col md:flex-row justify-between items-center gap-4 px-6 py-12 max-w-7xl mx-auto">
 <div>
-<div class="font-headline font-bold text-on-surface mb-2">Yuexin Zhang</div>
-<p class="font-body text-sm text-on-surface-variant">Computer Engineering · Distributed Systems · Intelligent Infrastructure</p>
+<a class="block font-headline font-bold text-on-surface mb-2 hover:text-primary transition-colors" href="intro.html">Yuexin Zhang</a>
+<p class="font-body text-sm text-on-surface-variant">Embedded Systems · Computer Architecture · Full-Stack</p>
 </div>
 <div class="flex flex-wrap justify-center gap-8">
 <a class="text-on-surface-variant hover:text-tertiary transition-colors underline font-body text-sm" href="https://www.linkedin.com/in/yuexin-zhang?utm_source=share_via&utm_content=profile&utm_medium=member_ios">LinkedIn</a>

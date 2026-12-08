@@ -109,7 +109,7 @@
 <!-- Top Navigation Bar -->
 <header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/20">
 <nav class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
-<div class="text-2xl font-display font-bold tracking-tight text-primary">Yuexin Zhang</div>
+<a class="text-2xl font-display font-bold tracking-tight text-primary hover:opacity-80 transition-opacity" href="intro.html">Yuexin Zhang</a>
 <div class="hidden md:flex items-center gap-8">
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="intro.html">Home</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="portfolio.html">Projects</a>
@@ -136,7 +136,7 @@
                 </p>
 </div>
 <div>
-<a href="pics/Yuexin_Zhang_TexasA&MUniversity.pdf"
+<a href="Yuexin_Zhang_Resume.pdf"
    download
    class="group relative inline-flex items-center gap-3 bg-secondary text-on-primary px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-primary-container/50 transition-all duration-300 overflow-hidden">
 
@@ -226,41 +226,57 @@
 <!-- Experience Item 1 -->
 <div class="relative">
 <div class="absolute -left-10 top-0 w-6 h-6 rounded-full bg-primary border-4 border-surface z-10"></div>
-<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
-<h3 class="text-2xl font-bold text-on-surface">Technology Marketing Intern</h3>
-<span class="text-primary font-bold bg-primary-container px-3 py-1 rounded text-sm">06/2026 - Present</span>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-2">
+<h3 class="text-2xl font-bold text-on-surface">Student Researcher</h3>
+<span class="self-start shrink-0 text-primary font-bold bg-primary-container px-3 py-1 rounded text-sm">08/2026 - Present</span>
 </div>
-<p class="text-lg font-bold text-secondary mb-4">Guangzhou CanSemi Technology Inc.</p>
+<p class="text-lg font-bold text-secondary mb-1">SHARC Lab · Georgia Institute of Technology</p>
+<p class="text-sm text-on-surface-variant/70 mb-4">Atlanta, GA</p>
 <ul class="space-y-3 text-on-surface-variant list-disc pl-5">
-<li>Collaborated with engineering and marketing teams to communicate semiconductor technologies, develop technical collateral, and support product promotion strategies.</li>
+<li>Characterizing wafer-scale AI accelerator and SoC architectures for LLM inference, analyzing compute, memory hierarchy, interconnect bandwidth, hardware utilization, and system performance.</li>
+<li>Auditing 7 wafer-scale AI accelerator configurations against primary sources, identifying mismatches in SRAM capacity and interconnect bandwidth, resolving directionality/aggregation assumptions, and documenting source values and page/slide citations for analytical performance modeling.</li>
 </ul>
 </div>
 <!-- Experience Item 2 -->
 <div class="relative">
-<div class="absolute -left-10 top-0 w-6 h-6 rounded-full bg-primary border-4 border-surface z-10"></div>
-<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
-<h3 class="text-2xl font-bold text-on-surface">Software/Automation Intern</h3>
-<span class="text-primary font-bold bg-primary-container px-3 py-1 rounded text-sm">05/2025 - 08/2025</span>
+<div class="absolute -left-10 top-0 w-6 h-6 rounded-full bg-secondary border-4 border-surface z-10"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-2">
+<h3 class="text-2xl font-bold text-on-surface">Product &amp; Technology Strategy Intern</h3>
+<span class="self-start shrink-0 text-secondary font-bold bg-secondary-container px-3 py-1 rounded text-sm">05/2026 - 08/2026</span>
 </div>
-<p class="text-lg font-bold text-secondary mb-4">Hangzhou Tongshang Optoelectronics Co., Ltd.</p>
+<p class="text-lg font-bold text-secondary mb-1">Guangzhou CanSemi Technology Inc.</p>
+<p class="text-sm text-on-surface-variant/70 mb-4">Guangzhou, China</p>
 <ul class="space-y-3 text-on-surface-variant list-disc pl-5">
-<li>Designed and implemented Python-based control software for synchronizing three heterogeneous devices, enabling real-time brightness adjustment, monitoring, and fault alerts.</li>
-<li>Processed and segmented 20GB of raw photometric data, implementing automated labeling to generate structured training samples.</li>
-<li>Optimized data preprocessing workflow, improving subsequent model training efficiency by 40%.</li>
+<li>Collaborated cross-functionally to align technical specifications across 4 semiconductor process platforms (55HV, 55RAM, 110MS, 55MS RRAM), communicating customer needs and technical requirements while resolving mismatches with fabrication capabilities.</li>
+<li>Facilitated customer–engineering discussions to resolve a PDK-version mismatch, translating technical constraints into an actionable migration plan.</li>
 </ul>
 </div>
 <!-- Experience Item 3 -->
 <div class="relative">
 <div class="absolute -left-10 top-0 w-6 h-6 rounded-full bg-secondary border-4 border-surface z-10"></div>
-<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
-<h3 class="text-2xl font-bold text-on-surface">Software Engineering Intern</h3>
-<span class="text-secondary font-bold bg-secondary-container px-3 py-1 rounded text-sm">06/2024 - 08/2024</span>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-2">
+<h3 class="text-2xl font-bold text-on-surface">Software &amp; Automation Intern</h3>
+<span class="self-start shrink-0 text-secondary font-bold bg-secondary-container px-3 py-1 rounded text-sm">05/2025 - 08/2025</span>
 </div>
-<p class="text-lg font-bold text-secondary mb-4">Supcon Technology</p>
+<p class="text-lg font-bold text-secondary mb-1">Hangzhou Tongshang Optoelectronics Co., Ltd.</p>
+<p class="text-sm text-on-surface-variant/70 mb-4">Remote</p>
 <ul class="space-y-3 text-on-surface-variant list-disc pl-5">
-<li>Collaborated with the team to develop an RAG framework, integrating FAISS vector retrieval with GPT models to enhance the accuracy and real-time performance of the QA system.</li>
-<li>Built an enterprise-grade vector database using Milvus, indexing unstructured data; designed ETL pipelines to clean and vectorize multi-format documents, enabling efficient semantic search.</li>
-<li>Developed Python scripts for batch processing raw data, including text cleaning, chunking, and vectorization to improve training data quality.</li>
+<li>Architected a modular Python communication layer managing 3 concurrent RS232/UART devices through independent hot-swappable drivers with configurable port, baud rate, and timeout.</li>
+<li>Implemented fault-tolerant device communication with per-command retry logic, input-buffer flushing to prevent stale-data corruption, and timeout-based dead-device detection.</li>
+</ul>
+</div>
+<!-- Experience Item 4 -->
+<div class="relative">
+<div class="absolute -left-10 top-0 w-6 h-6 rounded-full bg-secondary border-4 border-surface z-10"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-2">
+<h3 class="text-2xl font-bold text-on-surface">Software Engineering Intern</h3>
+<span class="self-start shrink-0 text-secondary font-bold bg-secondary-container px-3 py-1 rounded text-sm">05/2024 - 08/2024</span>
+</div>
+<p class="text-lg font-bold text-secondary mb-1">Supcon Technology · Digital Technology Product Dept.</p>
+<p class="text-sm text-on-surface-variant/70 mb-4">Hangzhou, China</p>
+<ul class="space-y-3 text-on-surface-variant list-disc pl-5">
+<li>Provisioned a 3-service Milvus NoSQL vector database cluster using Docker Compose, configuring persistent storage and inter-service networking; resolved out-of-memory failures during bulk insertion by tuning memory limits and batch sizes, enabling stable processing of 2,000+ documents per run.</li>
+<li>Developed an asynchronous Python data pipeline processing ~8 GB of enterprise documents into schema-validated, vectorized output at ~500 documents/hour; built a FastAPI endpoint that generated 5,000+ Q&amp;A pairs for downstream fine-tuning.</li>
 </ul>
 </div>
 </div>
@@ -378,8 +394,8 @@
 <footer class="bg-surface-container">
 <div class="flex flex-col md:flex-row justify-between items-center gap-4 px-6 py-12 max-w-7xl mx-auto">
 <div>
-<div class="font-headline font-bold text-on-surface mb-2">Yuexin Zhang</div>
-<p class="font-body text-sm text-on-surface-variant">Computer Engineering · Distributed Systems · Intelligent Infrastructure</p>
+<a class="block font-headline font-bold text-on-surface mb-2 hover:text-primary transition-colors" href="intro.html">Yuexin Zhang</a>
+<p class="font-body text-sm text-on-surface-variant">Embedded Systems · Computer Architecture · Full-Stack</p>
 </div>
 <div class="flex flex-wrap justify-center gap-8">
 <a class="text-on-surface-variant hover:text-tertiary transition-colors underline font-body text-sm" href="https://www.linkedin.com/in/yuexin-zhang?utm_source=share_via&utm_content=profile&utm_medium=member_ios">LinkedIn</a>
