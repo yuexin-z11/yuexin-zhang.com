@@ -1,0 +1,12 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# local drafts
+*.docx
+~$*
